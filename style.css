@@ -1,0 +1,137 @@
+/* 1. Colours and type scale (ratio 1.333) */
+:root {
+  --bg: #EEF1F4;
+  --ink: #0E1A2B;
+  --accent: #B93C0A;      /* the only accent colour */
+  --line: #C5CDD8;
+
+  --text: 1rem;
+  --lg: 1.333rem;
+  --xl: 1.777rem;
+  --2xl: 2.369rem;
+  --3xl: 3.157rem;
+  --4xl: 4.209rem;
+}
+
+/* 2. Base */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: var(--text)/1.6 Inter, sans-serif;
+  padding: 0 24px;
+}
+h1, h2, h3, .brand, .big { font-family: "Space Grotesk", sans-serif; line-height: 1.15; }
+h1 { font-size: var(--4xl); line-height: 1.05; letter-spacing: -0.03em; }
+h2 { font-size: var(--2xl); }
+h3 { font-size: var(--xl); margin-bottom: 12px; }
+a { color: var(--ink); text-decoration: none; transition: color .2s; }
+a:hover { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* 3. The 12-column grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 32px;
+  max-width: 1152px;
+  margin: 0 auto;
+}
+
+/* 4. Navigation */
+.nav { padding: 28px 0; align-items: center; }
+.brand { grid-column: span 6; font-size: var(--lg); font-weight: 700; }
+.links { grid-column: span 6; display: flex; justify-content: flex-end; gap: 28px; }
+
+/* 5. Hero */
+.hero { padding: 48px 0 96px; align-items: center; }
+.hero-text { grid-column: span 6; display: flex; flex-direction: column; gap: 24px; }
+.lead { font-size: var(--lg); }
+#scene {
+  grid-column: span 6;
+  height: 460px;
+  background: var(--ink);
+  border-radius: 6px;
+  overflow: hidden;
+}
+#scene canvas { display: block; }
+
+/* 6. Buttons and icons */
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  font-weight: 600;
+  transition: transform .2s, color .2s;
+}
+.btn:hover { transform: translateY(-3px); }
+.btn:active { transform: translateY(0); }
+.btn-main { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-main:hover { color: #fff; }
+.btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 7. Content sections */
+.section { padding: 72px 0; border-top: 1px solid var(--line); }
+.section h2 { grid-column: span 4; }
+.content { grid-column: span 8; }
+article + article { margin-top: 56px; }
+article p { font-size: var(--lg); }
+article .highlight { margin-top: 12px; font-size: var(--text); font-weight: 600; color: var(--accent); }
+.skills { display: grid; grid-template-columns: 160px 1fr; gap: 16px 24px; }
+dt { font-weight: 600; }
+
+/* 8. Footer */
+.footer { border-top-color: var(--ink); }
+.big { grid-column: span 8; font-size: var(--3xl); font-weight: 700; }
+.contact-links { grid-column: span 4; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+
+/* 9. Staggered reveal on page load */
+.reveal { animation: rise .7s ease-out backwards; animation-delay: var(--delay); }
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+
+/* 10. Scroll motion (switched on by script.js) */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.js .scroll-in { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
+.js .scroll-in.visible { opacity: 1; transform: none; }
+
+/* 11. Phones and small tablets */
+@media (max-width: 800px) {
+  .brand, .links, .hero-text, #scene, .section h2, .content, .big, .contact-links { grid-column: 1 / -1; }
+  .links { justify-content: flex-start; }
+  h1 { font-size: var(--3xl); }
+  .big { font-size: var(--2xl); }
+  #scene { height: 320px; }
+  .skills { grid-template-columns: 1fr; gap: 4px; }
+  dd { margin-bottom: 12px; }
+}
+
+/* 12. Respect "reduce motion" settings */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { animation: none; }
+  .js .scroll-in { opacity: 1; transform: none; transition: none; }
+  .btn { transition: none; }
+}
